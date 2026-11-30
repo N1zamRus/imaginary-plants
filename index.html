@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гербарий воображения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="plants.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Небольшой генератор идей</p>
+    <h1>Гербарий воображения</h1>
+    <p>Придумайте растение для истории, игры или просто так.</p>
+    <button id="generate" type="button">Придумать растение</button>
+    <section aria-label="Результат" aria-live="polite" aria-atomic="true">
+      <p id="placeholder">Нажмите кнопку, чтобы открыть новое растение.</p>
+      <div id="plant" hidden>
+        <h2 id="name"></h2>
+        <p><strong>Среда обитания:</strong> <span id="habitat"></span></p>
+        <p><strong>Необычное свойство:</strong> <span id="property"></span></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
