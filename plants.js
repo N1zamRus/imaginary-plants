@@ -10,7 +10,11 @@ const plants = [
 ];
 
 function generate(random = Math.random) {
-  return plants[Math.floor(random() * plants.length)];
+  const value = random();
+  if (typeof value !== 'number' || !(value >= 0 && value < 1)) {
+    throw new RangeError('random must return a number in [0, 1)');
+  }
+  return plants[Math.floor(value * plants.length)];
 }
 
 if (typeof module !== 'undefined') module.exports = { plants, generate };
