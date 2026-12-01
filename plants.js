@@ -20,12 +20,29 @@ function generate(random = Math.random) {
 if (typeof module !== 'undefined') module.exports = { plants, generate };
 
 if (typeof document !== 'undefined') {
+  let generation = 0;
+  const status = document.querySelector('#copy-status');
+  const copy = document.querySelector('#copy');
   document.querySelector('#generate').addEventListener('click', () => {
+    generation++;
+    status.textContent = '';
     const plant = generate();
     for (const field of ['name', 'habitat', 'property']) {
       document.getElementById(field).textContent = plant[field];
     }
     document.querySelector('#placeholder').hidden = true;
     document.querySelector('#plant').hidden = false;
+    copy.hidden = false;
+  });
+  copy.addEventListener('click', async () => {
+    const currentGeneration = generation;
+    const text = `${document.getElementById('name').textContent}\nСреда обитания: ${document.getElementById('habitat').textContent}\nНеобычное свойство: ${document.getElementById('property').textContent}`;
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(text);
+      if (generation === currentGeneration) status.textContent = 'Описание скопировано.';
+    } catch {
+      if (generation === currentGeneration) status.textContent = 'Не удалось скопировать описание. Проверьте разрешение на доступ к буферу обмена.';
+    }
   });
 }
